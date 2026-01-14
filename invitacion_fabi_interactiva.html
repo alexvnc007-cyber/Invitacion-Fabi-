@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Invitación para Fabi 💖</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Comic Sans MS', cursive;
+    overflow:hidden;
+}
+.card{
+    background:white;
+    border-radius:22px;
+    padding:25px;
+    width:340px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+    animation: pop 0.6s ease;
+}
+@keyframes pop{
+    from{transform:scale(0.8); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+.hidden{display:none;}
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+#yes{background:#ff5fa2;color:white;}
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+.hearts{
+    font-size:26px;
+    margin:10px 0;
+}
+.footer{
+    font-size:13px;
+    opacity:0.7;
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/5n9q4z.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="page1">
+    <h2>Fabi… 💕</h2>
+    <h3>¿Quieres salir conmigo? 🥺</h3>
+    <p class="hearts">💖💞💗💘</p>
+    <button id="yes">Sí 💕</button>
+    <button id="no">No 😅</button>
+    <p class="footer">*No vale decir que no*</p>
+</div>
+
+<div class="card hidden" id="page2">
+    <h2>💌 Plan confirmado</h2>
+    <p>Nos encontraremos en <b>Vaca Fría</b> 🥰</p>
+    <p>(la hora la quedamos por chat jaja 😌)</p>
+    <p class="hearts">🌸💗🌼</p>
+    <button onclick="next()">Continuar 💖</button>
+</div>
+
+<div class="card hidden" id="page3">
+    <h2>Gracias por aceptar, mi niña 💕</h2>
+    <p>Prometo hacerte sonreír mucho 🥹💖</p>
+    <p class="hearts">🐻💞🌷💘🌸</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const music = document.getElementById("music");
+
+noBtn.addEventListener("mouseover",()=>{
+    noBtn.style.top = Math.random()*80 + "%";
+    noBtn.style.left = Math.random()*80 + "%";
+});
+
+document.getElementById("yes").onclick = ()=>{
+    music.play();
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function next(){
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
